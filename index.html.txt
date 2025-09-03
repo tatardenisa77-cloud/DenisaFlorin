@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nunta Denisa & Florin</title>
+  <style>
+    body {
+      font: Italian;
+      margin: 1;
+      padding: 0;
+      background: url('poza_voastra1.jpg') no-repeat center center/cover;
+      color: #333;
+      text-align: center;
+    }
+
+    header {
+      background: url('poza_voastra.jpg') no-repeat center center/cover;
+      color: white;
+      padding: 500px 250px;
+    }
+
+  
+header p {
+      font-size: 3.5em;
+      margin: 6;
+      color: #000;
+      font:Cursiv;
+      display: inline-block;
+      background: #fdf6f6;
+
+}
+    header h1 {
+      font-size: 8em;
+      margin: 0;
+      text-shadow: 9px 9px 9px rgba(0,0,0,0.6);
+      text-align: center;
+    }
+p {
+   font-size: 3em;
+      margin: 3;
+      color: #fdf6f6;
+      font:Cursiv;
+     
+ 
+    }
+
+ h2 {
+      font-size: 3em;
+      margin: 3;
+      text-shadow: 0px 0px 0px rgba(0,0,0,0);
+      text-align: center;
+      color: #fdf6f6;
+      
+    }
+
+    .countdown {
+      margin: 30px 0;
+      font-size: 3em;
+    }
+
+    .countdown div {
+      display: inline-block;
+      margin: 0 10px;
+      background: #f6e9f9;
+      padding: 15px;
+      border-radius: px;
+      color: #000;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 80px 50px;
+    }
+
+   section iframe {
+      width: 70%;
+      height: 400px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 60px;
+    }
+
+iframe {
+ width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 20px;
+}
+
+    form {
+      max-width: 450px;
+      margin: auto;
+      text-align: left;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    form label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 60px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    form input[type="radio"] {
+      width: auto;
+      margin-right: 5px;
+    }
+
+    form button {
+      background: #ffcb77;
+      color: black;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    form button:hover {
+      background: #ffa931;
+    }
+footer p {
+   font-size: 2,5em;
+      margin: 10;
+      text-shadow: 0px 0px 0px; 
+      color: #000;
+      font:Times new roman;
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Denisa & Florin</h1>
+    <p>Povestea noastră începe în...</p>
+    <div class="countdown">
+      <div><span id="days"></span> Zile</div>
+      <div><span id="hours"></span> Ore</div>
+      <div><span id="minutes"></span> Minute</div>
+      <div><span id="seconds"></span> Secunde</div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Coordonatele unei seri de neuitat:</h2>
+    <p>Pensiunea Poiana Izvorului, Sâmbăta de Sus, județul Brașov</p>
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2821.199218624847!2d24.777!3d45.7035!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x474c53c0d86cdb5f%3A0xXXXXXXXXXXXXXX!2sPensiunea%20Poiana%20Izvorului!5e0!3m2!1sro!2sro!4v1690000000000"></iframe>
+  </section>
+
+
+ <!-- Formular RSVP -->
+  <section class="p-8 bg-white shadow-md m-4 rounded-xl">
+    <h2 class="text-2xl font-bold mb-4 text-center">Vă rugăm să confirmați participarea:</h2>
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSf_JGY1Ysk6v_Ybr23BN5rDb5EzKaD6uHMPsxsWmMA-FkA7ng/viewform?embedded=true" 
+            width="260%" 
+            height="2500" 
+            frameborder="0" 
+            marginheight="0" 
+            marginwidth="0">
+      Se încarcă…
+    </iframe>
+
+
+  <script>
+    // COUNTDOWN
+    const targetDate = new Date("2026-08-22T14:30:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }, 1000);
+  </script>
+<!-- Footer -->
+<footer class="text-center p-5 bg-pink-60 mt-15">
+ <p> Cu drag, Denisa&Florin!💞</p>
+</footer>
+
+</body>
+</html>
